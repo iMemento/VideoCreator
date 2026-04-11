@@ -93,9 +93,11 @@ class MediaWriter: NSObject {
         if let metadataAdaptor = self.metadataAdaptor,
            let startTime = self.startTime,
            let latestTime = self.latestTime {
-            let timeRange = CMTimeRange(start: startTime, end: latestTime)
-            metadataAdaptor.append(AVTimedMetadataGroup(items: [makeStillImageTimeMetadataItem()],
-                                                        timeRange: timeRange))
+            let stillTime = CMTimeAdd(startTime, CMTimeMultiplyByFloat64(CMTimeSubtract(latestTime, startTime), multiplier: 0.5))
+let epsilon = CMTime(value: 1, timescale: 30) // 约一帧
+let range = CMTimeRange(start: stillTime, duration: epsilon)
+metadataAdaptor.append(AVTimedMetadataGroup(items: [makeStillImageTimeMetadataItem()],
+                                           timeRange: range))
         }
         assetWriter.finishWriting(completionHandler: completionHandler)
     }

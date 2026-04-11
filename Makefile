@@ -1,32 +1,22 @@
 BUILD_DIR=Build
+DERIVED_DATA=$(BUILD_DIR)/DerivedData
 
 framework:
-	rm -rf ${BUILD_DIR}
-	swift package generate-xcodeproj --skip-extra-files
+	rm -rf $(BUILD_DIR)
 	xcodebuild \
-		'ENABLE_BITCODE=YES' \
-		'BITCODE_GENERATION_MODE=bitcode' \
-		'OTHER_CFLAGS=-fembed-bitcode' \
-		'BUILD_LIBRARY_FOR_DISTRIBUTION=YES' \
-		'CONFIGURATION_BUILD_DIR=${BUILD_DIR}' \
-		-project UnityVideoCreator.xcodeproj \
-		-scheme UnityVideoCreator-Package \
+		-scheme UnityVideoCreator \
 		-configuration Release \
-		-sdk iphoneos
-
-xcframework: framework
-	xcodebuild -create-xcframework \
-		-framework ${BUILD_DIR}/UnityVideoCreator.framework \
-		-debug-symbols $(CURDIR)/${BUILD_DIR}/UnityVideoCreator.framework.dSYM \
-		-debug-symbols $(CURDIR)/${BUILD_DIR}/*.bcsymbolmap \
-		-output ${BUILD_DIR}/UnityVideoCreator.xcframework
+		-destination "generic/platform=iOS" \
+		-derivedDataPath $(DERIVED_DATA) \
+		BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+		SKIP_INSTALL=NO \
+		build
 
 lint:
 	xcrun --sdk macosx \
 		swift run --package-path ./tools swiftlint \
 		--config tools/.swiftlint.yml \
 		autocorrect --format
-	pwd
 	xcrun --sdk macosx \
 		swift run --package-path ./tools swiftlint \
-		--config tools/.swiftlint.yml
+		--config tools/.swiftlint.ymlß
