@@ -85,3 +85,10 @@ Replace Build/VideoCreator.framework with VideoCreator/Plugins/iOS/UnityVideoCre
 * [Record Video on Unity iOS App](https://medium.com/@f_yuki/unity-record-video-on-ios-4f4c7defa924)
 * [Make Video with Alpha Channel on iOS](https://medium.com/@f_yuki/ios-make-video-with-alpha-channel-d83a2cefe69c)
 * [Save Live Photos from mov & jpeg on iOS App](https://medium.com/@f_yuki/save-live-photos-from-mov-jpeg-on-ios-app-ff8c4f9045f1)
+
+# License
+
+[MITNC-1.0](LICENSE-MITNC) applies only to iMemento’s original changes in this fork,
+including the [build and Live Photo changes](https://github.com/iMemento/VideoCreator/commit/f42a8e9514b8a5798724ccdec547159caadd9250).
+The [upstream project](https://github.com/fuziki/VideoCreator) remains under
+[fuziki’s MIT license](LICENSE).
