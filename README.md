@@ -1,5 +1,7 @@
 # VideoCreator
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE-MITNC) (iMemento’s changes only)
+
 * This plugin helps you to implement the recording of wav and mov files in your Unity app.
 * Writing textures creates a video, and writing float arrays creates an audio.
 * You can get support for [AVAssetWriter](https://developer.apple.com/documentation/avfoundation/avassetwriter), a powerful framework created by apple.
